@@ -1,0 +1,54 @@
+// MODULE: llista numerada del programa
+
+@use "../variables" as v;
+@use "../functions" as fn;
+@use "../mixins" as mx;
+
+.steps {
+  counter-reset: step;
+  list-style: none;
+  margin: 0;
+
+  padding: 0;
+  @include mx.query-container(steps);
+
+  &-item {
+    counter-increment: step;
+    margin-block-end: fn.space(3);
+    padding-block-start: fn.space(5);
+    position: relative;
+
+    &::before {
+      aspect-ratio: 1;
+      border: 2px solid currentcolor;
+      border-radius: 50%;
+      color: v.$color-blue;
+      content: counter(step);
+      display: grid;
+      font-weight: v.$weight-semibold;
+      inset-block-start: 0;
+      inset-inline-start: 0;
+      place-items: center;
+      position: absolute;
+      width: fn.rem(40px);
+    }
+
+    @include mx.container-from(30rem, steps) {
+      padding-block-start: 0;
+      padding-inline-start: fn.space(7);
+    }
+  }
+
+  &-title {
+    font-family: v.$font-text;
+    font-size: fn.rem(17px);
+    font-weight: v.$weight-semibold;
+    margin-block-end: fn.space(0.75);
+  }
+
+  &-text {
+    color: v.$color-muted;
+    font-size: fn.rem(15px);
+    margin: 0;
+  }
+}

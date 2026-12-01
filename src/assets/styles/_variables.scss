@@ -1,0 +1,68 @@
+// Variables del projecte i personalització de Bootstrap.
+// S'importa a _dependencies.scss abans de les variables de Bootstrap.
+
+@use "sass:color";
+@use "functions" as fn;
+
+// Colors
+$color-ink: #1d2b4f;
+$color-muted: #5a6b85;
+$color-blue: #2a6fb8;
+$color-sky: #e6effa;
+$color-border: #d8e2ef;
+$color-white: #fff;
+
+// Tipografia
+$font-text: "Inter", system-ui, -apple-system, "Segoe UI", roboto, sans-serif;
+$weight-light: 300;
+$weight-semibold: 600;
+
+// Breakpoints (els mateixos que Bootstrap)
+$breakpoints: (
+  "sm": 576px,
+  "md": 768px,
+  "lg": 992px,
+  "xl": 1200px,
+);
+
+// Mides
+$container-width: 1120px;
+$container-narrow: 720px;
+$radius: 8px;
+
+// Bootstrap: colors
+$primary: $color-blue;
+$body-color: $color-ink;
+$link-color: $color-blue;
+$link-hover-color: $color-ink;
+$border-color: $color-border;
+
+// Bootstrap: tipografia
+$font-family-sans-serif: $font-text;
+$headings-font-weight: $weight-light;
+$headings-color: $color-ink;
+$border-radius: fn.rem($radius);
+
+// Bootstrap: botons
+$btn-padding-y: fn.space(1.25);
+$btn-padding-x: fn.space(3);
+$btn-font-weight: $weight-semibold;
+
+// Bootstrap: navbar
+$navbar-padding-y: fn.space(2);
+$navbar-nav-link-padding-x: fn.space(2);
+$navbar-brand-font-size: fn.rem(20px);
+$navbar-light-color: fn.alpha($color-ink, 0.75);
+$navbar-light-hover-color: $color-blue;
+$navbar-light-active-color: $color-blue;
+
+// Bootstrap: breadcrumb
+$breadcrumb-divider: "›";
+$breadcrumb-active-color: $color-muted;
+$breadcrumb-margin-bottom: fn.space(3);
+
+// Bootstrap: formularis
+$input-border-color: color.adjust($color-border, $lightness: -10%);
+$input-focus-border-color: $color-blue;
+$input-focus-box-shadow: 0 0 0 0.25rem fn.alpha($color-blue, 0.35);
+$form-label-font-weight: $weight-semibold;

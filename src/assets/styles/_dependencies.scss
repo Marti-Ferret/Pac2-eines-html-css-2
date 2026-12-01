@@ -1,0 +1,40 @@
+// Dependències externes. Tot va a la capa "vendor", la de menys prioritat.
+
+// Ordre de les capes (ha de ser el primer CSS del fitxer)
+@layer vendor, base, layout, module;
+
+// Tipografia
+@import "npm:@fontsource/inter/latin-300.css";
+@import "npm:@fontsource/inter/latin-400.css";
+@import "npm:@fontsource/inter/latin-600.css";
+
+// Icones
+@import "npm:@fortawesome/fontawesome-free/css/all.css" layer(vendor);
+
+// Bootstrap: només les parts que es fan servir
+@layer vendor {
+  @import "bootstrap/scss/functions";
+
+  @import "variables";
+
+  @import "bootstrap/scss/variables";
+  @import "bootstrap/scss/variables-dark";
+  @import "bootstrap/scss/maps";
+  @import "bootstrap/scss/mixins";
+  @import "bootstrap/scss/utilities";
+
+  @import "bootstrap/scss/root";
+  @import "bootstrap/scss/reboot";
+  @import "bootstrap/scss/type";
+  @import "bootstrap/scss/images";
+  @import "bootstrap/scss/forms";
+  @import "bootstrap/scss/buttons";
+  @import "bootstrap/scss/transitions";
+  @import "bootstrap/scss/nav";
+  @import "bootstrap/scss/navbar";
+  @import "bootstrap/scss/breadcrumb";
+  @import "bootstrap/scss/alert";
+  @import "bootstrap/scss/helpers";
+
+  @import "bootstrap/scss/utilities/api";
+}

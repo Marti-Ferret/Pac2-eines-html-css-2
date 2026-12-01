@@ -1,0 +1,27 @@
+// Funcions Sass
+
+@use "sass:color";
+@use "sass:math";
+
+// Passa de px a rem
+@function rem($px, $base: 16px) {
+  @return math.div($px, $base) * 1rem;
+}
+
+// Espaiat en múltiples de 8px
+@function space($step) {
+  @return rem($step * 8px);
+}
+
+// Mida de lletra que creix amb la pantalla, entre $min i $max
+@function fluid($min, $max) {
+  $slope: math.div($max - $min, 1200px - 320px);
+  $base: $min - $slope * 320px;
+
+  @return clamp(#{rem($min)}, #{rem($base)} + #{$slope * 100vw}, #{rem($max)});
+}
+
+// Color amb transparència
+@function alpha($color, $opacity) {
+  @return color.change($color, $alpha: $opacity);
+}

@@ -1,0 +1,49 @@
+<header class="l-header l-header-{{ page }}">
+  <nav class="navbar navbar-expand-md" aria-label="Navegació principal">
+    <div class="l-container l-header-inner">
+      <a class="navbar-brand logo" href="index.html">
+        <span class="logo-mark" aria-hidden="true"><i class="fa-solid fa-feather-pointed"></i></span>
+        <span class="logo-text">Jornades Literàries</span>
+      </a>
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#menu-principal"
+        aria-controls="menu-principal"
+        aria-expanded="false"
+        aria-label="Obre o tanca el menú"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-md-end" id="menu-principal">
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <a
+              class="nav-link {{ page === 'ponents' ? 'active' : '' }}"
+              aria-current="{{ page === 'ponents' ? 'page' : 'false' }}"
+              href="ponents.html"
+              >Ponents</a
+            >
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link {{ page === 'jornades' ? 'active' : '' }}"
+              aria-current="{{ page === 'jornades' ? 'page' : 'false' }}"
+              href="jornades.html"
+              >Les jornades</a
+            >
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link {{ page === 'contacte' ? 'active' : '' }}"
+              aria-current="{{ page === 'contacte' ? 'page' : 'false' }}"
+              href="contacte.html"
+              >Contacte</a
+            >
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>

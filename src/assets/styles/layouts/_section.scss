@@ -1,0 +1,13 @@
+// LAYOUT: espaiat vertical de les seccions
+
+@use "../variables" as v;
+@use "../functions" as fn;
+@use "../mixins" as mx;
+
+.l-section {
+  padding-block: fn.space(6);
+
+  @include mx.respond-to(md) {
+    padding-block: fn.space(10);
+  }
+}

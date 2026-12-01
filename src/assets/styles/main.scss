@@ -1,0 +1,25 @@
+/**
+ * Use this file to import partials.
+ * Do not include SCSS code in this file.
+ */
+
+@use "sass:meta";
+
+/**
+ * Import dependencies
+ */
+@use "dependencies";
+
+@layer base { @include meta.load-css("base"); }
+
+/**
+ * Import layouts
+ * It's a best practice to use a different partial for each page
+ */
+@layer layout { @include meta.load-css("layouts"); }
+
+@layer module { @include meta.load-css("modules"); }
+
+/**
+ * Do NOT include anything else in this file!
+ */

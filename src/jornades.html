@@ -1,0 +1,159 @@
+<!doctype html>
+
+<html lang="ca">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Informació i programa de les Jornades Literàries 2027."
+    />
+    <link rel="stylesheet" type="text/css" href="./assets/styles/main.scss" />
+    <!-- do not remove this line! -->
+    <title>Les jornades · Jornades Literàries 2027</title>
+  </head>
+  <body class="l-article">
+    <include src="./views/header.html" locals='{"page": "jornades"}'></include>
+
+    <main>
+      <article>
+        <header class="article-hero">
+          <div class="l-container l-container-narrow">
+            <nav aria-label="Ruta de navegació">
+              <ol class="breadcrumb article-hero-breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html">Portada</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Les jornades</li>
+              </ol>
+            </nav>
+            <i class="fa-solid fa-book-open-reader article-hero-icon" aria-hidden="true"></i>
+            <h1 class="article-hero-title">Les jornades</h1>
+            <p class="article-hero-meta">
+              Ajuntament · <time datetime="2026-12-01">1 de desembre de 2026</time>
+            </p>
+          </div>
+        </header>
+
+        <div class="l-container l-container-narrow l-article-body">
+          <section class="l-article-lead">
+            <p class="l-article-kicker">
+              Tres dies de xerrades, tallers i lectures a la biblioteca.
+            </p>
+            <p>
+              Les Jornades Literàries les organitza l'Ajuntament amb un grup de
+              veïns i veïnes. Es fan del 19 al 21 de febrer de 2027 a la
+              Biblioteca Municipal i al Teatre Municipal. Totes les activitats
+              són gratuïtes.
+            </p>
+          </section>
+
+          <hr />
+
+          <h2>Programa</h2>
+          <ol class="steps">
+            <li class="steps-item">
+              <h3 class="steps-title">Divendres 19</h3>
+              <p class="steps-text">
+                Xerrada inaugural al Teatre Municipal.
+              </p>
+            </li>
+            <li class="steps-item">
+              <h3 class="steps-title">Dissabte 20</h3>
+              <p class="steps-text">
+                Tallers de poesia i de guió, xerrada sobre edició i lectures
+                obertes.
+              </p>
+            </li>
+            <li class="steps-item">
+              <h3 class="steps-title">Diumenge 21</h3>
+              <p class="steps-text">
+                Taller per a famílies, taula rodona i entrega de premis del
+                concurs de relats.
+              </p>
+            </li>
+          </ol>
+
+          <hr />
+
+          <h2>Per a qui són</h2>
+          <p>
+            Per a tothom a qui li agradi llegir o escriure. No cal tenir
+            experiència: només ganes d'escoltar i de participar.
+          </p>
+
+          <blockquote>
+            <p>Llegir és més divertit quan ho fas amb altra gent.</p>
+            <footer>Laia Comas, novel·lista</footer>
+          </blockquote>
+
+          <p>
+            Els tallers tenen places limitades. Per inscriure-t'hi, passa pel
+            taulell de la biblioteca o escriu-nos des de la pàgina de contacte.
+          </p>
+
+          <figure class="l-article-wide">
+            <picture>
+              <source
+                srcset="./assets/images/pagines.jpg?as=webp&width=1200"
+                type="image/webp"
+              />
+              <img
+                src="./assets/images/pagines.jpg?width=1200"
+                alt="Una paret plena de pàgines de llibre"
+                width="1200"
+                height="800"
+                loading="lazy"
+              />
+            </picture>
+            <figcaption>
+              Pàgines de llibre a l'edició anterior. Foto: Patrick Tomasso
+              (Unsplash).
+            </figcaption>
+          </figure>
+
+          <h2>A la biblioteca</h2>
+          <p>
+            Durant els tres dies la biblioteca també tindrà:
+          </p>
+          <ul>
+            <li>Un racó per intercanviar llibres.</li>
+            <li>Una exposició amb els relats guanyadors d'altres anys.</li>
+            <li>Un espai de lectura per a infants.</li>
+          </ul>
+
+          <figure class="l-article-aside">
+            <picture>
+              <source
+                srcset="./assets/images/llibre-obert.jpg?as=webp&width=800"
+                type="image/webp"
+              />
+              <img
+                src="./assets/images/llibre-obert.jpg?width=800"
+                alt="Un llibre obert damunt d'una taula"
+                width="800"
+                height="400"
+                loading="lazy"
+              />
+            </picture>
+            <figcaption>
+              Foto: Alejandro Escamilla (Unsplash).
+            </figcaption>
+          </figure>
+
+          <h3>Accessibilitat</h3>
+          <p>
+            Tots els espais són accessibles amb cadira de rodes. La xerrada
+            inaugural tindrà interpretació en llengua de signes.
+          </p>
+
+          <p class="l-article-more">
+            Tens dubtes? <a href="contacte.html">Escriu-nos</a>.
+          </p>
+        </div>
+      </article>
+    </main>
+
+    <include src="./views/footer.html"></include>
+    <script type="module" src="./assets/scripts/main.js"></script>
+    <!-- do not remove this line! -->
+  </body>
+</html>

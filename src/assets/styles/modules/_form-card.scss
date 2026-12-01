@@ -1,0 +1,48 @@
+// MODULE: targeta del formulari
+
+@use "../variables" as v;
+@use "../functions" as fn;
+@use "../mixins" as mx;
+
+.form-card {
+  background-color: v.$color-white;
+  border: 1px solid v.$color-border;
+  border-radius: fn.rem(v.$radius);
+
+  padding: fn.space(3);
+  @include mx.query-container(form);
+
+
+  &-form {
+    display: flex;
+    flex-direction: column;
+    gap: fn.space(2.5);
+  }
+
+  &-row {
+    display: flex;
+    flex-direction: column;
+    gap: fn.space(2.5);
+
+    @include mx.container-from(34rem, form) {
+      flex-direction: row;
+
+      > * {
+        flex: 1;
+      }
+    }
+  }
+
+  &-textarea {
+    min-height: 8lh;
+    resize: vertical;
+  }
+
+  &-submit {
+    align-self: flex-start;
+  }
+
+  @include mx.respond-to(md) {
+    padding: fn.space(6);
+  }
+}

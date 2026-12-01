@@ -1,0 +1,17 @@
+// LAYOUT: pàgina de ponents
+
+@use "../variables" as v;
+@use "../functions" as fn;
+
+.l-speakers {
+  &-grid {
+    margin-block-end: fn.space(5);
+  }
+
+  &-note {
+    color: v.$color-muted;
+    margin-inline: auto;
+    max-width: 52ch;
+    text-align: center;
+  }
+}

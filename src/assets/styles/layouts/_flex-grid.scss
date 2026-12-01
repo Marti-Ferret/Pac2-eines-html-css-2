@@ -1,0 +1,29 @@
+// LAYOUT: retícula amb flexbox (sense .row ni .col-* de Bootstrap)
+
+@use "../functions" as fn;
+@use "../mixins" as mx;
+
+.l-flex-grid {
+  --gap: #{fn.space(3)};
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap);
+  justify-content: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  &-item {
+    display: flex;
+    flex: 0 1 100%;
+
+    @include mx.respond-to(md) {
+      flex-basis: calc((100% - var(--gap)) / 2);
+    }
+
+    @include mx.respond-to(lg) {
+      flex-basis: calc((100% - 2 * var(--gap)) / 3);
+    }
+  }
+}

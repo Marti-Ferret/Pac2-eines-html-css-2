@@ -1,0 +1,21 @@
+// MODULE: títol de pàgina
+
+@use "../variables" as v;
+@use "../functions" as fn;
+
+.page-title {
+  margin-block-end: fn.space(5);
+  text-align: center;
+
+  &-heading {
+    font-size: fn.fluid(40px, 64px);
+    font-weight: v.$weight-light;
+  }
+
+  &-lead {
+    color: v.$color-muted;
+    font-size: fn.rem(18px);
+    margin-inline: auto;
+    max-width: 40ch;
+  }
+}

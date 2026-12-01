@@ -1,0 +1,31 @@
+// MODULE: data del pòster
+
+@use "../variables" as v;
+@use "../functions" as fn;
+@use "../mixins" as mx;
+
+.date {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: fn.space(0.5);
+  justify-content: center;
+  line-height: 1;
+  margin: 0;
+
+  &-days {
+    font-size: fn.rem(40px);
+    font-weight: v.$weight-semibold;
+  }
+
+  &-month {
+    font-size: fn.rem(16px);
+    font-weight: v.$weight-semibold;
+  }
+
+  @include mx.container-from(20rem) {
+    align-items: baseline;
+    flex-direction: row;
+    gap: fn.space(2);
+  }
+}

@@ -1,0 +1,148 @@
+// LAYOUT: pàgina d'article (jornades.html), amb capes de cascada pròpies
+
+@use "../variables" as v;
+@use "../functions" as fn;
+@use "../mixins" as mx;
+
+@layer article {
+  @layer base, prose, media;
+  @layer base {
+    .l-article-lead {
+      display: grid;
+      gap: fn.space(3);
+      @include mx.query-container(lead);
+
+      @include mx.container-from(36rem, lead) {
+        gap: fn.space(5);
+        grid-template-columns: 2fr 3fr;
+      }
+    }
+
+    .l-article-kicker {
+      color: v.$color-ink;
+      font-size: fn.fluid(22px, 28px);
+      font-weight: v.$weight-light;
+      line-height: 1.25;
+    }
+
+    .l-article-more {
+      background-color: v.$color-white;
+      border-inline-start: 4px solid v.$color-blue;
+      border-radius: fn.rem(v.$radius);
+      clear: both;
+      padding: fn.space(3);
+    }
+  }
+  @layer prose {
+    .l-article-body {
+      color: v.$color-muted;
+      font-size: fn.rem(17px);
+      line-height: 1.7;
+      padding-block: fn.space(6) fn.space(8);
+
+      > :where(p, ul, ol, blockquote, figure, h2, h3) {
+        margin-block: 0 fn.space(3);
+      }
+
+      > :is(h2, h3) {
+        color: v.$color-ink;
+        font-weight: v.$weight-light;
+        line-height: 1.2;
+        margin-block-start: fn.space(6);
+      }
+
+      > h2 {
+        font-size: fn.fluid(26px, 32px);
+      }
+
+      > h3 {
+        font-size: fn.rem(21px);
+      }
+
+      > :is(h2, h3):has(+ p) {
+        margin-block-end: fn.space(1.5);
+      }
+
+      > ul {
+        padding-inline-start: fn.space(3);
+
+        ::marker {
+          color: v.$color-blue;
+        }
+
+        > li + li {
+          margin-block-start: fn.space(1);
+        }
+      }
+
+      > blockquote {
+        background-color: v.$color-white;
+        border-inline-start: 4px solid v.$color-blue;
+        border-radius: 0 fn.rem(v.$radius) fn.rem(v.$radius) 0;
+        color: v.$color-ink;
+        font-size: fn.fluid(22px, 28px);
+        line-height: 1.35;
+        padding: fn.space(4) fn.space(3) fn.space(3) fn.space(4);
+        position: relative;
+
+        > p {
+          margin: 0;
+        }
+
+        > footer {
+          color: v.$color-muted;
+          font-size: fn.rem(14px);
+          font-style: normal;
+          margin-block-start: fn.space(2);
+
+          &::before {
+            content: "— ";
+          }
+        }
+
+        &:has(> footer)::before {
+          color: v.$color-blue;
+          content: "“";
+          font-size: fn.rem(80px);
+          inset-block-start: fn.space(-1);
+          inset-inline-start: fn.space(2);
+          line-height: 1;
+          position: absolute;
+        }
+      }
+
+      > figure {
+        img {
+          border-radius: fn.rem(v.$radius);
+          width: 100%;
+        }
+
+        &:has(figcaption) img {
+          margin-block-end: fn.space(1.5);
+        }
+      }
+
+      figcaption {
+        color: v.$color-muted;
+        font-size: fn.rem(14px);
+      }
+    }
+  }
+  @layer media {
+    .l-article-wide {
+      margin-block: fn.space(6);
+
+      @include mx.respond-to(lg) {
+        margin-inline: fn.space(-14);
+      }
+    }
+
+    .l-article-aside {
+      @include mx.respond-to(md) {
+        float: inline-end;
+        margin: fn.space(1) 0 fn.space(2) fn.space(3);
+        width: 45%;
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+// MODULE: lloc
+
+@use "../variables" as v;
+@use "../functions" as fn;
+
+.place {
+  align-items: flex-start;
+  display: flex;
+  gap: fn.space(1.5);
+  justify-content: center;
+  line-height: 1.4;
+  margin: 0;
+  text-align: start;
+
+  &-icon {
+    color: v.$color-blue;
+    font-size: fn.rem(22px);
+    margin-block-start: 0.2em;
+  }
+
+  &-name {
+    display: block;
+    font-size: fn.rem(20px);
+    font-weight: v.$weight-semibold;
+  }
+}

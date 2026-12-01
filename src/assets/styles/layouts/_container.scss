@@ -1,0 +1,20 @@
+// LAYOUT: contenidor centrat
+
+@use "../variables" as v;
+@use "../functions" as fn;
+@use "../mixins" as mx;
+
+.l-container {
+  margin-inline: auto;
+  max-width: fn.rem(v.$container-width);
+  padding-inline: fn.space(2.5);
+  width: 100%;
+
+  &-narrow {
+    max-width: fn.rem(v.$container-narrow);
+  }
+
+  @include mx.respond-to(md) {
+    padding-inline: fn.space(4);
+  }
+}

@@ -1,0 +1,28 @@
+// Mixins Sass
+
+@use "sass:map";
+@use "variables" as v;
+
+// Media query mobile first
+@mixin respond-to($name) {
+  @if not map.has-key(v.$breakpoints, $name) {
+    @error "El breakpoint #{$name} no existeix";
+  }
+
+  @media (min-width: map.get(v.$breakpoints, $name)) {
+    @content;
+  }
+}
+
+// Converteix l'element en contenidor per a container queries
+@mixin query-container($name) {
+  container-name: $name;
+  container-type: inline-size;
+}
+
+// Container query
+@mixin container-from($min-width, $name: null) {
+  @container #{$name} (min-width: #{$min-width}) {
+    @content;
+  }
+}

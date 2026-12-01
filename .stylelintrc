@@ -1,0 +1,151 @@
+{
+  "extends": [
+    "stylelint-config-recommended-scss"
+  ],
+  "plugins": [
+    "stylelint-order"
+  ],
+  "rules": {
+    "selector-class-pattern": [
+      "^(l-)?[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+      {
+        "resolveNestedSelectors": true,
+        "message": "SMACSS: classes en kebab-case; l- per a layout, sense prefix per a mòduls"
+      }
+    ],
+    "selector-max-id": 0,
+    "selector-no-qualifying-type": true,
+    "selector-max-compound-selectors": 3,
+    "selector-max-specificity": [
+      "0,3,1",
+      {
+        "ignoreSelectors": [
+          ":where"
+        ]
+      }
+    ],
+    "max-nesting-depth": [
+      3,
+      {
+        "ignoreAtRules": [
+          "media",
+          "include",
+          "supports",
+          "container",
+          "layer",
+          "each"
+        ]
+      }
+    ],
+    "declaration-no-important": true,
+    "color-named": "never",
+    "color-hex-length": "short",
+    "color-function-notation": "modern",
+    "alpha-value-notation": "percentage",
+    "length-zero-no-unit": true,
+    "font-weight-notation": "numeric",
+    "shorthand-property-no-redundant-values": true,
+    "declaration-block-no-redundant-longhand-properties": true,
+    "order/order": [
+      "custom-properties",
+      "dollar-variables",
+      "declarations",
+      {
+        "type": "at-rule",
+        "name": "include",
+        "hasBlock": false
+      },
+      "rules",
+      {
+        "type": "at-rule",
+        "hasBlock": true
+      }
+    ],
+    "order/properties-alphabetical-order": true,
+    "scss/dollar-variable-pattern": [
+      "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+      {
+        "message": "Les variables Sass han d'estar en kebab-case"
+      }
+    ],
+    "scss/at-mixin-pattern": [
+      "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+      {
+        "message": "Els mixins han d'estar en kebab-case"
+      }
+    ],
+    "scss/at-function-pattern": [
+      "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+      {
+        "message": "Les funcions han d'estar en kebab-case"
+      }
+    ],
+    "scss/no-global-function-names": true,
+    "scss/at-use-no-unnamespaced": true
+  },
+  "overrides": [
+    {
+      "files": [
+        "src/assets/styles/base/**/*.scss"
+      ],
+      "rules": {
+        "selector-max-class": [
+          0,
+          {
+            "message": "SMACSS base: només selectors d'element, sense classes"
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "src/assets/styles/layouts/**/*.scss"
+      ],
+      "rules": {
+        "selector-class-pattern": [
+          "^l-[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+          {
+            "resolveNestedSelectors": true,
+            "message": "SMACSS layout: les classes comencen per l-"
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "src/assets/styles/modules/**/*.scss"
+      ],
+      "rules": {
+        "selector-class-pattern": [
+          "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+          {
+            "resolveNestedSelectors": true,
+            "message": "SMACSS module: classes sense prefix (l- és per als layouts)"
+          }
+        ],
+        "selector-disallowed-list": [
+          [
+            "/\\.l-/"
+          ],
+          {
+            "message": "SMACSS module: un mòdul no pot dependre d'un layout"
+          }
+        ],
+        "selector-max-type": [
+          0,
+          {
+            "message": "SMACSS module: només classes"
+          }
+        ]
+      }
+    },
+    {
+      "files": [
+        "src/assets/styles/_dependencies.scss"
+      ],
+      "rules": {
+        "no-invalid-position-at-import-rule": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+// LAYOUT: estructura compartida i un parcial per pàgina
+
+// Estructura compartida
+@forward "container";
+@forward "section";
+@forward "flex-grid";
+@forward "header";
+@forward "footer";
+
+// Una maquetació per pàgina
+@forward "home";
+@forward "speakers";
+@forward "article";
+@forward "contact";

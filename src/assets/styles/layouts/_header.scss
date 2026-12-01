@@ -1,0 +1,20 @@
+// LAYOUT: capçalera amb la navbar de Bootstrap
+
+@use "../variables" as v;
+
+.l-header {
+  background-color: v.$color-white;
+  border-bottom: 3px solid v.$color-border;
+
+  &-inner {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  &-home {
+    background-color: transparent;
+    border-bottom: 0;
+  }
+}

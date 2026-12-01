@@ -1,0 +1,109 @@
+// LAYOUT: portada en format pòster amb CSS Grid i alternativa amb @supports
+
+@use "../variables" as v;
+@use "../functions" as fn;
+@use "../mixins" as mx;
+
+.l-home {
+  background-color: v.$color-sky;
+}
+
+.l-poster {
+  display: flex;
+  flex-direction: column;
+  margin-inline: auto;
+  max-width: fn.rem(960px);
+  padding-block: fn.space(4) fn.space(8);
+  text-align: center;
+
+  > * {
+    margin-block-end: fn.space(2);
+  }
+
+  &-cell {
+    background-color: v.$color-white;
+    border-radius: fn.rem(v.$radius);
+    padding: fn.space(3);
+    @include mx.query-container(poster-cell);
+  }
+
+  &-photo {
+    border-radius: fn.rem(v.$radius);
+    overflow: hidden;
+  }
+
+  &-img {
+    aspect-ratio: 2 / 1;
+    object-fit: cover;
+    width: 100%;
+  }
+
+  &-title {
+    color: v.$color-blue;
+    font-size: fn.fluid(40px, 72px);
+    font-weight: v.$weight-light;
+    line-height: 1.05;
+    margin-block-start: fn.space(2);
+  }
+
+  &-year {
+    color: v.$color-ink;
+  }
+
+  &-subtitle {
+    color: v.$color-muted;
+    font-size: fn.rem(18px);
+    margin-inline: auto;
+    max-width: 46ch;
+    place-self: center;
+  }
+
+  &-date {
+    background-color: v.$color-blue;
+    color: v.$color-white;
+  }
+
+  &-theme-label {
+    color: v.$color-muted;
+    font-size: fn.rem(13px);
+    margin-block-end: fn.space(0.5);
+  }
+
+  &-theme-text {
+    font-size: fn.rem(20px);
+    margin: 0;
+  }
+
+  @supports (display: grid) {
+    display: grid;
+    gap: fn.space(2);
+    grid-template-areas:
+      "photo"
+      "title"
+      "subtitle"
+      "date"
+      "place"
+      "theme";
+    grid-template-columns: minmax(0, 1fr);
+
+    > * {
+      margin: 0;
+    }
+
+    &-photo { grid-area: photo; }
+    &-title { grid-area: title; }
+    &-subtitle { grid-area: subtitle; }
+    &-date { grid-area: date; }
+    &-place { grid-area: place; }
+    &-theme { grid-area: theme; }
+
+    @include mx.respond-to(md) {
+      grid-template-areas:
+        "photo    photo    photo"
+        "title    title    title"
+        "subtitle subtitle subtitle"
+        "date     place    theme";
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+}

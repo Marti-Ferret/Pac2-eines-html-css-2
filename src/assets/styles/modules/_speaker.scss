@@ -1,0 +1,55 @@
+// MODULE: targeta de ponent
+
+@use "../variables" as v;
+@use "../functions" as fn;
+@use "../mixins" as mx;
+
+.speaker {
+  width: 100%;
+  @include mx.query-container(speaker);
+
+  &-inner {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+
+    @include mx.container-from(28rem, speaker) {
+      align-items: center;
+      flex-direction: row;
+      gap: fn.space(3);
+      text-align: start;
+    }
+  }
+
+  &-photo {
+    align-items: center;
+    aspect-ratio: 4 / 3;
+    background-color: v.$color-sky;
+    border-radius: fn.rem(v.$radius);
+    color: v.$color-blue;
+    display: flex;
+    font-size: fn.rem(64px);
+    justify-content: center;
+
+    @include mx.container-from(28rem, speaker) {
+      flex: 0 0 45%;
+    }
+  }
+
+  &-body {
+    padding: fn.space(2) fn.space(1);
+  }
+
+  &-name {
+    color: v.$color-blue;
+    font-size: fn.rem(18px);
+    font-weight: v.$weight-semibold;
+    margin-bottom: fn.space(0.5);
+  }
+
+  &-text {
+    color: v.$color-muted;
+    font-size: fn.rem(14px);
+    margin: 0;
+  }
+}

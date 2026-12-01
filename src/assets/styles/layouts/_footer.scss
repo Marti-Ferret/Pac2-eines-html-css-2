@@ -1,0 +1,82 @@
+// LAYOUT: peu de pàgina
+
+@use "../variables" as v;
+@use "../functions" as fn;
+@use "../mixins" as mx;
+
+.l-footer {
+  background-color: v.$color-white;
+  border-top: 3px solid v.$color-border;
+  font-size: fn.rem(15px);
+  margin-block-start: auto;
+
+  padding-block: fn.space(6) fn.space(3);
+  @include mx.query-container(footer);
+
+  &-contact {
+    font-style: normal;
+    margin-block-end: fn.space(4);
+    text-align: center;
+  }
+
+  &-sep {
+    margin-inline: fn.space(1);
+  }
+
+  &-bar {
+    align-items: center;
+    border-top: 1px solid v.$color-border;
+    display: flex;
+    flex-direction: column;
+    gap: fn.space(3);
+    padding-block-start: fn.space(3);
+
+    @include mx.container-from(48rem, footer) {
+      flex-direction: row;
+      justify-content: space-between;
+    }
+  }
+
+  &-list,
+  &-social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: fn.space(1) fn.space(3);
+    justify-content: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  &-link {
+    color: v.$color-ink;
+    font-weight: v.$weight-semibold;
+    text-decoration: none;
+
+    &:hover {
+      color: v.$color-blue;
+    }
+  }
+
+  &-icon {
+    aspect-ratio: 1;
+    border: 1px solid v.$color-border;
+    border-radius: 50%;
+    color: v.$color-ink;
+    display: grid;
+    place-items: center;
+    width: fn.rem(36px);
+
+    &:hover {
+      background-color: v.$color-blue;
+      color: v.$color-white;
+    }
+  }
+
+  &-credits {
+    color: v.$color-muted;
+    font-size: fn.rem(13px);
+    margin: fn.space(3) 0 0;
+    text-align: center;
+  }
+}

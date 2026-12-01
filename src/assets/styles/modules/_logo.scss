@@ -1,0 +1,34 @@
+// MODULE: logo
+
+@use "../variables" as v;
+@use "../functions" as fn;
+
+.logo {
+  align-items: center;
+  color: v.$color-ink;
+  display: inline-flex;
+  font-weight: v.$weight-semibold;
+  gap: fn.space(1.25);
+  text-decoration: none;
+
+  &-mark {
+    aspect-ratio: 1;
+    border: 2px solid currentcolor;
+    border-radius: 50%;
+    color: v.$color-blue;
+    display: grid;
+    font-size: fn.rem(14px);
+    font-weight: v.$weight-semibold;
+    place-items: center;
+    width: fn.rem(36px);
+  }
+
+  &-text {
+    color: v.$color-blue;
+    font-size: fn.rem(17px);
+  }
+
+  &:hover {
+    opacity: 80%;
+  }
+}

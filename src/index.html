@@ -1,0 +1,75 @@
+<!doctype html>
+
+<html lang="ca">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Jornades Literàries de l'Ajuntament: xerrades, tallers d'escriptura i concurs de relats, del 19 al 21 de febrer de 2027."
+    />
+    <link rel="stylesheet" type="text/css" href="./assets/styles/main.scss" />
+    <!-- do not remove this line! -->
+    <title>Jornades Literàries 2027</title>
+  </head>
+  <body class="l-home">
+    <include src="./views/header.html" locals='{"page": "home"}'></include>
+
+    <main>
+      <div class="l-container">
+        <article class="l-poster">
+          <figure class="l-poster-photo">
+            <picture>
+              <source
+                srcset="./assets/images/llibre-obert.jpg?as=webp&width=1100"
+                type="image/webp"
+              />
+              <img
+                class="l-poster-img"
+                src="./assets/images/llibre-obert.jpg?width=1100"
+                alt="Un llibre antic obert damunt d'una taula de fusta"
+                width="1100"
+                height="550"
+              />
+            </picture>
+          </figure>
+
+          <h1 class="l-poster-title">
+            Jornades Literàries <span class="l-poster-year">2027</span>
+          </h1>
+
+          <p class="l-poster-subtitle">
+            Xerrades, tallers d'escriptura i concurs de relats. Organitzat per
+            l'Ajuntament.
+          </p>
+
+          <div class="l-poster-cell l-poster-date">
+            <p class="date">
+              <span class="date-days">19·20·21</span>
+              <span class="date-month">febrer 2027</span>
+            </p>
+          </div>
+
+          <div class="l-poster-cell l-poster-place">
+            <p class="place">
+              <i class="fa-solid fa-location-dot place-icon" aria-hidden="true"></i>
+              <span>
+                <strong class="place-name">Biblioteca Municipal</strong>
+                i Teatre Municipal
+              </span>
+            </p>
+          </div>
+
+          <div class="l-poster-cell l-poster-theme">
+            <p class="l-poster-theme-label">Concurs de relats</p>
+            <p class="l-poster-theme-text">Fins al 24 de gener</p>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <include src="./views/footer.html"></include>
+    <script type="module" src="./assets/scripts/main.js"></script>
+    <!-- do not remove this line! -->
+  </body>
+</html>

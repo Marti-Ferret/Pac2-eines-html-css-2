@@ -1,0 +1,35 @@
+// MODULE: capçalera de l'article
+
+@use "../variables" as v;
+@use "../functions" as fn;
+
+.article-hero {
+  background-color: v.$color-sky;
+  padding-block: fn.space(5) fn.space(8);
+  text-align: center;
+
+  &-breadcrumb {
+    font-size: fn.rem(14px);
+    justify-content: center;
+  }
+
+  &-icon {
+    color: v.$color-blue;
+    font-size: fn.rem(40px);
+    margin-block-end: fn.space(2);
+  }
+
+  &-title {
+    font-size: fn.fluid(34px, 56px);
+    font-weight: v.$weight-light;
+    line-height: 1.15;
+    margin-block-end: fn.space(2);
+  }
+
+  &-meta {
+    color: v.$color-muted;
+    font-size: fn.rem(14px);
+    font-weight: v.$weight-semibold;
+    margin: 0;
+  }
+}
